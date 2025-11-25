@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Scientist vs Shower Daily</title>
+    <style>
+        body {
+            font-family: "Times New Roman", serif;
+            background: white;
+            padding: 20px;
+        }
+
+        .switch-container {
+            margin: 20px 0;
+        }
+
+        .switch-label {
+            margin-right: 10px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: green;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <div class="switch-container">
+        <span class="switch-label">Be a Computer Scientist</span>
+        <label class="switch">
+            <input type="checkbox" id="switch1" onchange="handleSwitchChange(1)">
+            <span class="slider"></span>
+        </label>
+    </div>
+
+    <div class="switch-container">
+        <span class="switch-label">Shower Daily</span>
+        <label class="switch">
+            <input type="checkbox" id="switch2" onchange="handleSwitchChange(2)">
+            <span class="slider"></span>
+        </label>
+    </div>
+    <br><br><br><br>
+    <h1>I had to prove this grace.</h1>
+
+    <script>
+        function handleSwitchChange(switchNumber) {
+            const switch1 = document.getElementById('switch1');
+            const switch2 = document.getElementById('switch2');
+
+            if (switchNumber === 1) {
+                if (switch1.checked) {
+                    switch2.checked = false;
+                }
+            } else {
+                if (switch2.checked) {
+                    switch1.checked = false;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
